@@ -15,23 +15,15 @@ import { scrollToRef } from "../utils/scroll"
 import styled from "styled-components"
 import tw from "tailwind.macro"
 
-const getWordpressPost = (data) => data.wordpressPosts.edges.map(edge => ({
-  category: edge.node.date,
-  title: edge.node.title,
-  excerpt: edge.node.excerpt,
-  image: edge.node.featured_media.localFile.childImageSharp.fluid,
-  slug: edge.node.slug
-}))
-
 const getMarkdownPost = (data) => data.blogPosts.edges.map(edge => ({
   category: edge.node.frontmatter.date,
   title: edge.node.frontmatter.title,
   excerpt: edge.node.frontmatter.description,
   image: edge.node.frontmatter.image.childImageSharp.fluid,
-  slug: edge.node.frontmatter.title.replace(/ /g, '-').toLowerCase()
+  slug: edge.node.frontmatter.slug || edge.node.frontmatter.title.replace(/ /g, '-').toLowerCase()
 }))
 
-const getAllPosts = (data) => _.sortBy([...getMarkdownPost(data), ...getWordpressPost(data)], post => new Date(post.category)).reverse()
+const getAllPosts = (data) => _.sortBy(getMarkdownPost(data), post => new Date(post.category)).reverse()
 
 const IndexPage = ({ data }) => {
 
@@ -79,33 +71,15 @@ const IndexPage = ({ data }) => {
 
 export const query = graphql`
   query {
-    blogPosts: allMarkdownRemark(sort: {fields: frontmatter___date, order: DESC}, limit: 10) {
+    blogPosts: allMarkdownRemark(sort: {fields: frontmatter___date, order: DESC}) {
       edges {
         node {
           frontmatter {
             title
+            slug
             date(formatString: "DD MMMM YYYY")
             description
             image {
-              childImageSharp {
-                fluid {
-                  ...GatsbyImageSharpFluid
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    wordpressPosts: allWordpressPost(sort: {fields: date, order: DESC}) {
-      edges {
-        node {
-          date(formatString: "DD MMMM YYYY")
-          excerpt
-          slug
-          title
-          featured_media {
-            localFile {
               childImageSharp {
                 fluid {
                   ...GatsbyImageSharpFluid

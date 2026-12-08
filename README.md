@@ -9,6 +9,13 @@ Once deployed, the snapshot is prepared for `https://twotravellingaussies.jhuizy
 that hostname to the existing Netlify site and set the DNS record Netlify
 provides at the registrar for `jhuizy.com` before relying on the new address.
 
+## Blog content
+
+The 15 posts from the captured site are available as Markdown in `content/blog`,
+with their images stored in `src/images`. Gatsby is configured to read these
+files without WordPress. Netlify still publishes the static snapshot above;
+switching it to a Gatsby build is a separate deployment change.
+
 <!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <p align="center">
   <a href="https://www.gatsbyjs.org">

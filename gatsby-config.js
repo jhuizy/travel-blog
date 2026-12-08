@@ -1,11 +1,4 @@
-require("dotenv").config({
-  path: `.env`,
-})
-
 const _ = require('lodash')
-
-// ignore self signed cert error for connecting to wordpress
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
 
 module.exports = {
   siteMetadata: {
@@ -51,39 +44,6 @@ module.exports = {
       resolve: `gatsby-source-instagram`,
       options: {
         username: `twotravellingaussies`,
-      },
-    },
-    {
-      resolve: `gatsby-source-wordpress`,
-      options: {
-        /*
-         * The base URL of the WordPress site without the trailingslash and the protocol. This is required.
-         * Example : 'demo.wp-api.org' or 'www.example-site.com'
-         */
-        baseUrl: `travelblog.jhuizy.com`,
-        verbose: true,
-        // The protocol. This can be http or https.
-        protocol: `https`,
-        // Indicates whether the site is hosted on wordpress.com.
-        // If false, then the assumption is made that the site is self hosted.
-        // If true, then the plugin will source its content on wordpress.com using the JSON REST API V2.
-        // If your site is hosted on wordpress.org, then set this to false.
-        hostingWPCOM: false,
-        // If useACF is true, then the source plugin will try to import the WordPress ACF Plugin contents.
-        // This feature is untested for sites hosted on WordPress.com
-        useACF: false,
-        jwt_user: process.env.JWT_USER,
-        jwt_pass: process.env.JWT_PASSWORD,
-        plugins: [
-          {
-            resolve: `gatsby-wordpress-inline-images`,
-            options: {
-              baseUrl: `twotravellingaussies.wordpress.com`,
-              protocol: `https`,
-              maxWidth: 590,
-            }
-          }
-        ]
       },
     },
     `gatsby-plugin-netlify-cms`,
@@ -147,27 +107,20 @@ module.exports = {
           `,
         feeds: [
           {
-            serialize: ({ query: { site, allMarkdownRemark, allWordpressPost } }) => {
+            serialize: ({ query: { site, allMarkdownRemark } }) => {
+              const siteUrl = site.siteMetadata.siteUrl.replace(/\/$/, '')
               const markdownPosts = allMarkdownRemark.edges.map(edge => {
+                const slug = edge.node.frontmatter.slug || edge.node.frontmatter.title.replace(/ /g, '-').toLowerCase()
+                const url = `${siteUrl}/${slug}`
+
                 return Object.assign({}, edge.node.frontmatter, {
-                  url: site.siteMetadata.siteUrl + "/" + edge.node.frontmatter.title.replace(/ /g, '-').toLowerCase(),
-                  guid: site.siteMetadata.siteUrl + "/" + edge.node.frontmatter.title.replace(/ /g, '-').toLowerCase(),
+                  url,
+                  guid: url,
                   custom_elements: [{ "content:encoded": edge.node.html }],
                 })
               })
 
-              const wordpressPosts = allWordpressPost.edges.map(edge => {
-                return {
-                  title: edge.node.title,
-                  date: edge.node.date,
-                  description: edge.node.excerpt,
-                  url: site.siteMetadata.siteUrl + "/" + edge.node.slug,
-                  guid: site.siteMetadata.siteUrl + "/" + edge.node.slug,
-                  custom_elements: [{ "content:encoded": edge.node.content }]
-                }
-              })
-
-              return _.sortBy([...markdownPosts, ...wordpressPosts], post => new Date(post.date)).reverse()
+              return _.sortBy(markdownPosts, post => new Date(post.date)).reverse()
             },
             query: `
                 {
@@ -181,18 +134,8 @@ module.exports = {
                           title
                           date
                           description
+                          slug
                         }
-                      }
-                    }
-                  },
-                  allWordpressPost(sort: {fields: date, order: DESC}) {
-                    edges {
-                      node {
-                        date(formatString: "DD MMMM YYYY")
-                        excerpt
-                        slug
-                        title
-                        content
                       }
                     }
                   }
