@@ -110,7 +110,7 @@ So we booked some accomodation and took a road trip to Cradle Mountain.
 
 ![](/images/173023DB-48DB-499F-8222-22460F9F4CFB.jpeg)
 
-What an amazing place! So much so its got its own post. Go read it [here](https://twotravellingaussies.com/long-weekend-in-the-cradle-valley,-tasmania)!
+What an amazing place! So much so its got its own post. Go read it [here](https://twotravellingaussies.jhuizy.com/long-weekend-in-the-cradle-valley,-tasmania)!
 
 - - -
 
@@ -120,7 +120,7 @@ Oh and for those wondering about Lilly, she is settling into Tasmanian life just
 
 - - -
 
-Ps. Jordan has been finding every spare moment make this website (even a park bench!) All future posts will now be via this new page so [subscribe](https://twotravellingaussies.com/#subscribe) if you want to keep in touch! 😊
+Ps. Jordan has been finding every spare moment make this website (even a park bench!) All future posts will now be via this new page so [subscribe](https://twotravellingaussies.jhuizy.com/#subscribe) if you want to keep in touch! 😊
 
 ![](/images/C4BB4D5F-5556-42E8-A1E2-7086326D03CE.jpeg)
 

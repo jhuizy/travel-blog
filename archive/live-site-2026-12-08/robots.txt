@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://twotravellingaussies.jhuizy.com/sitemap.xml
+Host: https://twotravellingaussies.jhuizy.com

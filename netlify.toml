@@ -1,0 +1,4 @@
+[build]
+base = "archive/live-site-2026-12-08"
+command = "echo 'Deploying the archived static site'"
+publish = "."

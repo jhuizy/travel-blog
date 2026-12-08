@@ -1,3 +1,14 @@
+## Netlify deployment
+
+The repository's Netlify configuration is set to publish the captured static site in
+`archive/live-site-2026-12-08`. This keeps the deployed site independent of the
+retired WordPress source. Netlify uses that directory as its build base, so it
+does not install the old Gatsby project's dependencies.
+
+Once deployed, the snapshot is prepared for `https://twotravellingaussies.jhuizy.com/`. Add
+that hostname to the existing Netlify site and set the DNS record Netlify
+provides at the registrar for `jhuizy.com` before relying on the new address.
+
 <!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <p align="center">
   <a href="https://www.gatsbyjs.org">
